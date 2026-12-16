@@ -1,0 +1,71 @@
+# Build outputs (in any embedded Rust/CMake workspace)
+**/target/
+**/build/
+**/runtime/build/
+*.pdb
+*.obj
+*.ilk
+*.exp
+*.lib
+
+# Generated reports / caches (may contain game-derived data)
+report.json
+report.prev.json
+xcl.log
+xcl.prev.log
+crashes.log
+game_path.txt
+shader_path.txt
+pipeline_cache.bin
+progress.html
+used-pipelines.txt
+
+# Game data - never commit
+*.exe
+*.dll
+*.rpf
+*.xvc
+*.msixvc
+*.ttpf
+*.bk2
+*.awc
+*.bvh4
+*.fssm
+*.dxbc
+*.spirv
+*.spv
+
+# Measurement/precompile artifacts (workspace only, never the game directory)
+measurements/
+precompile-commands.txt
+
+# Local launcher output and a user-supplied title executable.
+/bin/
+/game_scarlett_master.exe
+/foxhound-work/
+/scripts/launcher-wpf/bin/
+/scripts/launcher-wpf/obj/
+
+# Local runtime, release archives and shader data.  These are either
+# generated, machine-specific, or delivered as release assets -- never source.
+/dist/
+/downloads/
+/docs/
+/runtime/
+/runtime/cache/
+/runtime/vodka/
+/runtime/vodka-build/
+/src/vodka/
+/measurements/
+/ScarletVanguard-Launcher.deps.json
+/ScarletVanguard-Launcher.runtimeconfig.json
+/scarlet-vanguard-banner.png
+
+# Local settings written by the Victory launcher.
+/src/victory-fork/victory-settings.txt
+**/__pycache__/
+*.pyc
+
+# Local configuration
+victory.toml
+*.local
