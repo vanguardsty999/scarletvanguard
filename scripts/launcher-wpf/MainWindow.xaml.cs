@@ -81,8 +81,29 @@ public partial class MainWindow : Window
         }
     }
     string VodkaRuntime => Path.Combine(VodkaRoot, "vodka.exe");
-    string VodkaCache => Path.Combine(VodkaRoot, "cache");
-    string VodkaData => Path.Combine(VodkaRoot, "data");
+    // Prefer the data tree beside the selected title when it already holds
+    // saves. Older Scarlet/VODKA sessions wrote there, so starting the new
+    // default profile must not silently create an empty second identity.
+    string VodkaData
+    {
+        get
+        {
+            var titleData = Path.Combine(game, "data");
+            return Directory.Exists(Path.Combine(titleData, "7952987A", "saves"))
+                ? titleData
+                : Path.Combine(VodkaRoot, "data");
+        }
+    }
+    string VodkaCache
+    {
+        get
+        {
+            var titleCache = Path.Combine(game, "cache");
+            return VodkaData.StartsWith(Path.Combine(game, "data"), StringComparison.OrdinalIgnoreCase)
+                ? titleCache
+                : Path.Combine(VodkaRoot, "cache");
+        }
+    }
     string LogDir => Path.Combine(repo, "measurements", "launcher");
     string GameExe => Path.Combine(game, "game_scarlett_master.exe");
     string PreloadMarker => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ScarletVanguard", UsesNvidiaBackend ? "preload-nvidia-backend.txt" : "preload-vanguardxport.txt");
